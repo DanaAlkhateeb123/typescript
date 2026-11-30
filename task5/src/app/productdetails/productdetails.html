@@ -1,0 +1,15 @@
+<div class="details-page" *ngIf="product; else notFound">
+  <img [src]="product.image" [alt]="product.name">
+  <div>
+    <h1>{{ product.name }}</h1>
+    <p>Price: ${{ product.price }}</p>
+    <p>Category: {{ product.category }}</p>
+    <p>{{ product.available ? 'Available' : 'Out of stock' }}</p>
+    <p>Discount: {{ product.discount ? product.discount + '% off' : 'No discount' }}</p>
+    <a class="back-button" routerLink="/products">Back to Products</a>
+  </div>
+</div>
+
+<ng-template #notFound>
+  <p class="not-found">Product not found. <a class="back-button" routerLink="/products">Back to Products</a></p>
+</ng-template>

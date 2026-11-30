@@ -1,0 +1,33 @@
+.categories-page {
+  max-width: 900px;
+  margin: 30px auto;
+  padding: 20px;
+}
+
+h1 {
+  color: #333399;
+  text-align: center;
+}
+
+.category-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+  margin-top: 24px;
+}
+
+.category-card {
+  padding: 20px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  background: white;
+}
+
+.category-card h2 {
+  margin: 0 0 8px;
+  color: #333399;
+}
+
+.category-card p {
+  margin: 0;
+}

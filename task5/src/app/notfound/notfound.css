@@ -1,0 +1,23 @@
+.not-found-page {
+  margin: 60px auto;
+  padding: 20px;
+  text-align: center;
+}
+
+h1 {
+  color: #333399;
+}
+
+a {
+  display: inline-block;
+  margin-top: 12px;
+  padding: 9px 14px;
+  border-radius: 4px;
+  background: #333399;
+  color: white;
+  text-decoration: none;
+}
+
+a:hover {
+  background: #222266;
+}
