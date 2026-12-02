@@ -10,6 +10,7 @@ const routes: Routes = [
   { path: 'products', component: ProductsComponent },
   { path: 'product/:id', component: ProductDetailsComponent },
   { path: 'add-product', component: AddProductComponent },
+  { path: 'edit-product/:id', component: AddProductComponent },
   { path: '**', redirectTo: '' },
 ];
 

@@ -14,6 +14,7 @@ a { color: #1769aa; text-decoration: none; }
 .card-body { padding: 12px; }
 .card-body p { color: #555; }
 .card-foot { display: flex; justify-content: space-between; margin: 12px 0; }
+.card-actions { display: flex; align-items: center; gap: 14px; }
 .badges { display: flex; gap: 8px; margin-bottom: 10px; }
 .badge { padding: 4px 8px; font-size: 12px; background: #eee; }
 .available { color: green; } .unavailable { color: #a22; } .discount { color: #a50; }
