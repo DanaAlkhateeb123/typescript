@@ -1,0 +1,26 @@
+@if (product) {
+  <a routerLink="/products">← Back to Products</a>
+  <section class="details">
+    <img [src]="product.image" [alt]="product.name" />
+    <div>
+      <p>{{ product.category | titlecase }}</p>
+      <h1>{{ product.name | titlecase }}</h1>
+      <p>{{ product.description | slice: 0 : 140 }}</p>
+      <p>Original price: {{ product.price | currency: 'JOD ' }}</p>
+      <p>
+        Discount: {{ product.discount | percent }} ({{ product.discount * 100 | number: '1.2-2' }}%)
+      </p>
+      <h2>Final price: {{ finalPrice | currency: 'JOD ' }}</h2>
+      <p>
+        @if (product.isAvailable) {
+          Available
+        } @else {
+          Out of Stock
+        }
+      </p>
+    </div>
+  </section>
+} @else {
+  <h1>Product not found</h1>
+  <a routerLink="/products">Back to Products</a>
+}

@@ -1,0 +1,8 @@
+.not-found {
+  text-align: center;
+  padding: 70px;
+}
+
+.not-found a {
+  color: #126782;
+}

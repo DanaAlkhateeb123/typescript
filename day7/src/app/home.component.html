@@ -1,0 +1,25 @@
+<section class="hero">
+  <p>WELCOME TO ELECTROSHOP</p>
+  <h1>{{ 'Find the right tech for you' | titlecase }}</h1>
+  <p>Explore useful electronics, great prices, and special offers for every day.</p>
+  <a class="button" routerLink="/products">Shop Products</a>
+</section>
+<h2>Featured Products</h2>
+<section class="grid">
+  @for (product of products | slice: 0 : 4; track product.id) {
+    <article class="card">
+      <img [src]="product.image" [alt]="product.name" />
+      <div>
+        <h3>{{ product.name }}</h3>
+        <p>{{ product.price | currency: 'JOD ' }} · {{ product.discount | percent }} off</p>
+        <a class="button" [routerLink]="['/products', product.id]">View Details</a>
+      </div>
+    </article>
+  }
+</section>
+<h2>Shopping Statistics</h2>
+<section class="stats">
+  <p>Total products: {{ products.length | number: '1.2-2' }}</p>
+  <p>Available: {{ available | number: '1.2-2' }}</p>
+  <p>Discounted: {{ discounted | number: '1.2-2' }}</p>
+</section>

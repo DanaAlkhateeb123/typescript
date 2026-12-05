@@ -1,0 +1,11 @@
+<header class="topbar">
+  <a class="brand" routerLink="/">ElectroShop</a>
+  <nav>
+    <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Home</a
+    ><a routerLink="/products" routerLinkActive="active">Products</a
+    ><a routerLink="/categories" routerLinkActive="active">Categories</a
+    ><a routerLink="/offers" routerLinkActive="active">Special Offers</a>
+  </nav>
+</header>
+<main><router-outlet /></main>
+<footer>ElectroShop · Smart shopping made simple</footer>

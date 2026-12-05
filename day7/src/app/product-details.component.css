@@ -1,0 +1,15 @@
+.details {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 30px;
+  margin-top: 24px;
+}
+.details img {
+  width: 100%;
+  border-radius: 12px;
+}
+@media (max-width: 650px) {
+  .details {
+    grid-template-columns: 1fr;
+  }
+}
