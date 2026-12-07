@@ -1,0 +1,66 @@
+<section class="section">
+  <div class="section-heading">
+    <div>
+      <p class="eyebrow">The collection</p>
+      <h2>Shop electronics</h2>
+    </div>
+    <span class="muted">{{ products.length }} products</span>
+  </div>
+
+  <div class="category-row">
+    <button [class.active]="selectedCategory === 'all'" (click)="categoryChange.emit('all')">
+      All
+    </button>
+    @for (category of categories; track category) {
+      <button
+        [class.active]="selectedCategory === category"
+        (click)="categoryChange.emit(category)"
+      >
+        {{ category.replaceAll('-', ' ') }}
+      </button>
+    }
+  </div>
+
+  @if (loading) {
+    <div class="loading">Loading products from DummyJSON…</div>
+  }
+  @if (!loading && !products.length && !error) {
+    <div class="loading">No electronics found in this category right now.</div>
+  }
+
+  <div class="product-grid">
+    @for (product of products; track product.id) {
+      <article class="product-card">
+        <button
+          class="product-image"
+          (click)="productSelected.emit(product)"
+          [attr.aria-label]="'View details for ' + product.title"
+        >
+          <img [src]="product.thumbnail" [alt]="product.title" loading="lazy" />
+          @if (product.discountPercentage) {
+            <span class="discount">-{{ product.discountPercentage | number: '1.0-0' }}%</span>
+          }
+        </button>
+        <div class="product-info">
+          <div class="product-meta">
+            <span>{{ product.category.replaceAll('-', ' ') }}</span>
+            <span>★ {{ product.rating }}</span>
+          </div>
+          <button class="product-title" (click)="productSelected.emit(product)">
+            {{ product.title }}
+          </button>
+          <p class="brand-name">{{ product.brand || 'Electronics' }}</p>
+          <div class="price-row">
+            <strong>${{ discountedPrice(product) | number: '1.2-2' }}</strong>
+            @if (product.discountPercentage) {
+              <del>${{ product.price | number: '1.2-2' }}</del>
+            }
+            <button class="add-button" (click)="addToCart.emit(product)" aria-label="Add to cart">
+              +
+            </button>
+          </div>
+        </div>
+      </article>
+    }
+  </div>
+</section>

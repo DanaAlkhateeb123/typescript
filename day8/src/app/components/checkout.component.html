@@ -1,0 +1,43 @@
+<form class="checkout-form" #checkoutForm="ngForm" (ngSubmit)="placeOrder.emit(customer)">
+  <p class="eyebrow">Almost there</p>
+  <h2>Delivery details</h2>
+  <label>
+    Full name
+    <input name="name" [(ngModel)]="customer.name" required placeholder="Full name" />
+  </label>
+  <label>
+    Email address
+    <input
+      type="email"
+      name="email"
+      [(ngModel)]="customer.email"
+      required
+      email
+      placeholder="name@example.com"
+    />
+  </label>
+  <label>
+    Phone number
+    <input
+      type="tel"
+      name="phone"
+      [(ngModel)]="customer.phone"
+      required
+      placeholder="+1 555 0100"
+    />
+  </label>
+  <label>
+    Delivery address
+    <textarea
+      name="address"
+      [(ngModel)]="customer.address"
+      required
+      rows="3"
+      placeholder="City, street, building number"
+    ></textarea>
+  </label>
+  <button class="primary submit" type="submit" [disabled]="checkoutForm.invalid || !cart.length">
+    Place order · ${{ total | number: '1.2-2' }}
+  </button>
+  <small class="muted">Your cart details will be sent to DummyJSON as a simulated order.</small>
+</form>

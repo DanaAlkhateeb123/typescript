@@ -1,0 +1,26 @@
+<div>
+  <p class="eyebrow">Your items</p>
+  <h2>Shopping cart</h2>
+  @if (!cart.length) {
+    <p class="muted empty-cart">Your cart is empty. Add products to get started.</p>
+  }
+  @for (line of cart; track line.product.id) {
+    <div class="cart-line">
+      <img [src]="line.product.thumbnail" [alt]="line.product.title" />
+      <div class="cart-product">
+        <b>{{ line.product.title }}</b>
+        <span>${{ discountedPrice(line) | number: '1.2-2' }} each</span>
+      </div>
+      <div class="quantity">
+        <button (click)="quantityChange.emit({ line, quantity: line.quantity - 1 })">−</button>
+        <span>{{ line.quantity }}</span>
+        <button (click)="quantityChange.emit({ line, quantity: line.quantity + 1 })">+</button>
+      </div>
+      <strong>${{ discountedPrice(line) * line.quantity | number: '1.2-2' }}</strong>
+    </div>
+  }
+  <div class="grand-total">
+    <span>Grand total</span>
+    <strong>${{ total | number: '1.2-2' }}</strong>
+  </div>
+</div>

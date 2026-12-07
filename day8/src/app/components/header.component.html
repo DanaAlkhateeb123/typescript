@@ -1,0 +1,12 @@
+<header class="topbar">
+  <a class="brand" href="#top" (click)="$event.preventDefault(); navigateTo.emit('top')">
+    <span class="brand-mark">⚡</span> Volt<span>Market</span>
+  </a>
+  <nav>
+    <a href="#catalog" (click)="$event.preventDefault(); navigateTo.emit('catalog')">Products</a>
+    <a href="#offers" (click)="$event.preventDefault(); navigateTo.emit('offers')">Offers</a>
+  </nav>
+  <button class="cart-link" (click)="navigateTo.emit('cart')">
+    Cart <span>{{ cartCount }}</span>
+  </button>
+</header>

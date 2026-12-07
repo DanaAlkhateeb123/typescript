@@ -1,0 +1,28 @@
+<section class="detail-panel">
+  <button class="close-button" (click)="closed.emit()">Close ×</button>
+  <div class="detail-image"><img [src]="product.thumbnail" [alt]="product.title" /></div>
+  <div class="detail-copy">
+    <p class="eyebrow">{{ product.category.replaceAll('-', ' ') }}</p>
+    <h2>{{ product.title }}</h2>
+    <p>{{ product.description }}</p>
+    <p>
+      <b>Brand:</b> {{ product.brand || 'Not specified' }} &nbsp; <b>Rating:</b> ★
+      {{ product.rating }}
+    </p>
+    <p><b>In stock:</b> {{ product.stock }} &nbsp; <b>Weight:</b> {{ product.weight || '—' }}</p>
+    @if (product.dimensions) {
+      <p>
+        <b>Dimensions:</b> {{ product.dimensions.width }} × {{ product.dimensions.height }} ×
+        {{ product.dimensions.depth }} cm
+      </p>
+    }
+    <p><b>Warranty:</b> {{ product.warrantyInformation || 'See store policy' }}</p>
+    <div class="detail-price">
+      ${{ discountedPrice(product) | number: '1.2-2' }}
+      @if (product.discountPercentage) {
+        <del>${{ product.price | number: '1.2-2' }}</del>
+      }
+    </div>
+    <button class="primary" (click)="addToCart.emit(product)">Add to cart</button>
+  </div>
+</section>

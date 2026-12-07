@@ -1,0 +1,23 @@
+<section class="section offers-section">
+  <div class="section-heading">
+    <div>
+      <p class="eyebrow">Limited time</p>
+      <h2>Special offers</h2>
+    </div>
+    <span class="muted">{{ products.length }} offers</span>
+  </div>
+  <div class="offer-strip">
+    @for (product of products.slice(0, 4); track product.id) {
+      <button class="offer-card" (click)="productSelected.emit(product)">
+        <img [src]="product.thumbnail" [alt]="product.title" />
+        <span>
+          <b>{{ product.title }}</b>
+          <small>
+            <del>${{ product.price }}</del> &nbsp; ${{ discountedPrice(product) | number: '1.2-2' }}
+          </small>
+        </span>
+        <em>-{{ product.discountPercentage | number: '1.0-0' }}%</em>
+      </button>
+    }
+  </div>
+</section>

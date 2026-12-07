@@ -1,0 +1,63 @@
+<app-header [cartCount]="cartCount" (navigateTo)="goTo($event)" />
+
+<main id="top">
+  @if (order) {
+    <app-order-confirmation [order]="order" (continueShopping)="startShopping()" />
+  } @else {
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">All the tech you love</p>
+        <h1>Discover your next<br />favorite device.</h1>
+        <p>
+          Thoughtfully selected products, clear prices, and an easy shopping experience in one
+          place.
+        </p>
+        <button class="primary" (click)="goTo('catalog')">Shop now <span>←</span></button>
+      </div>
+      <div class="hero-art"><div class="device">◉</div></div>
+      <div class="hero-foot">
+        <span>01 / 03</span><span>Shop with confidence · Discover what's new</span>
+      </div>
+    </section>
+
+    @if (error) {
+      <div class="notice error">{{ error }}</div>
+    }
+    @if (message) {
+      <div class="notice">{{ message }}</div>
+    }
+
+    <app-product-list
+      id="catalog"
+      [products]="products"
+      [categories]="categories"
+      [selectedCategory]="selectedCategory"
+      [loading]="loading"
+      [error]="error"
+      (categoryChange)="chooseCategory($event)"
+      (productSelected)="openProduct($event)"
+      (addToCart)="addToCart($event)"
+    />
+
+    @if (selectedProduct) {
+      <app-product-details
+        [product]="selectedProduct"
+        (closed)="selectedProduct = null"
+        (addToCart)="addToCart($event)"
+      />
+    }
+
+    <app-offers id="offers" [products]="offers" (productSelected)="openProduct($event)" />
+
+    <section id="cart" class="section checkout-layout">
+      <app-shopping-cart
+        [cart]="cart"
+        [total]="total"
+        (quantityChange)="changeQuantity($event.line, $event.quantity)"
+      />
+      <app-checkout [cart]="cart" [total]="total" (placeOrder)="placeOrder($event)" />
+    </section>
+  }
+</main>
+
+<app-footer />

@@ -1,0 +1,29 @@
+<section class="confirmation">
+  <div class="success-icon">✓</div>
+  <p class="eyebrow">Order confirmed</p>
+  <h1>Thank you, {{ order.name }}!</h1>
+  <p>Your order was submitted successfully.</p>
+  <div class="confirm-card">
+    <div>
+      <span>Order ID</span><strong>#{{ order.id }}</strong>
+    </div>
+    <div>
+      <span>Total amount</span><strong>${{ order.total.toFixed(2) }}</strong>
+    </div>
+    <div>
+      <span>Delivery address</span><strong>{{ order.address }}</strong>
+    </div>
+    <div>
+      <span>Products</span><strong>{{ order.items.length }} products, {{ quantity }} items</strong>
+    </div>
+    <div>
+      <span>Order details</span>
+      <strong>
+        @for (item of order.items; track item.product.id) {
+          {{ item.product.title }} × {{ item.quantity }}
+        }
+      </strong>
+    </div>
+  </div>
+  <button class="primary" (click)="continueShopping.emit()">Continue shopping</button>
+</section>
