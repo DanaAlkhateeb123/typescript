@@ -24,6 +24,7 @@ export class App implements OnInit {
   error = '';
   message = '';
   order: OrderConfirmation | null = null;
+  managementMode = false;
 
   ngOnInit(): void {
     this.productsApi.getCategories().subscribe({
@@ -136,6 +137,11 @@ export class App implements OnInit {
       });
   }
   goTo(section: string): void {
+    if (section === 'management') {
+      this.managementMode = true;
+      return;
+    }
+    this.managementMode = false;
     document.getElementById(section)?.scrollIntoView({ behavior: 'smooth' });
   }
 

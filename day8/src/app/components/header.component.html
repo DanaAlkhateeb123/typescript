@@ -5,6 +5,7 @@
   <nav>
     <a href="#catalog" (click)="$event.preventDefault(); navigateTo.emit('catalog')">Products</a>
     <a href="#offers" (click)="$event.preventDefault(); navigateTo.emit('offers')">Offers</a>
+    <a href="#management" (click)="$event.preventDefault(); navigateTo.emit('management')">Manage products</a>
   </nav>
   <button class="cart-link" (click)="navigateTo.emit('cart')">
     Cart <span>{{ cartCount }}</span>

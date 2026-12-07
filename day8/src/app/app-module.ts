@@ -12,6 +12,7 @@ import { OffersComponent } from './components/offers.component';
 import { ShoppingCartComponent } from './components/shopping-cart.component';
 import { CheckoutComponent } from './components/checkout.component';
 import { OrderConfirmationComponent } from './components/order-confirmation.component';
+import { ProductManagementComponent } from './components/product-management.component';
 
 @NgModule({
   declarations: [
@@ -24,6 +25,7 @@ import { OrderConfirmationComponent } from './components/order-confirmation.comp
     ShoppingCartComponent,
     CheckoutComponent,
     OrderConfirmationComponent,
+    ProductManagementComponent,
   ],
   imports: [BrowserModule, FormsModule, AppRoutingModule],
   providers: [provideBrowserGlobalErrorListeners(), provideHttpClient()],

@@ -509,6 +509,46 @@ nav a {
 .confirm-card span {
   color: #777;
 }
+.management-section { min-height: 70vh; }
+.secondary-button, .text-button, .small-action {
+  padding: 9px 12px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  background: #fff;
+  color: #333;
+  cursor: pointer;
+  font-size: 12px;
+}
+.secondary-button:disabled, .small-action:disabled { opacity: .55; cursor: wait; }
+.product-editor {
+  margin: 0 0 30px;
+  padding: 24px;
+  border: 1px solid #e5e5e5;
+  background: #fafaf8;
+}
+.editor-heading { margin-bottom: 18px; }
+.editor-heading h2 { margin: 0; font-size: 22px; }
+.editor-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.editor-grid label { display: grid; gap: 6px; color: #555; font-size: 12px; }
+.editor-grid input, .editor-grid textarea {
+  width: 100%; padding: 10px; border: 1px solid #ddd; background: #fff; color: #252525;
+}
+.editor-grid textarea { resize: vertical; }
+.wide-field { grid-column: 1 / -1; }
+.editor-actions { display: flex; gap: 10px; margin-top: 18px; }
+.management-table-wrap { width: 100%; overflow-x: auto; border: 1px solid #e8e8e8; }
+.management-table { width: 100%; border-collapse: collapse; font-size: 12px; text-align: left; }
+.management-table th { padding: 12px 10px; background: #f3f3f0; color: #444; font-weight: 600; white-space: nowrap; }
+.management-table td { padding: 9px 10px; border-top: 1px solid #eee; vertical-align: middle; }
+.management-thumb { width: 48px; height: 42px; object-fit: contain; background: #f7f7f7; }
+.management-name { min-width: 160px; font-weight: 600; }
+.capitalize { text-transform: capitalize; }
+.table-actions { display: flex; gap: 6px; }
+.small-action { padding: 7px 9px; white-space: nowrap; }
+.delete-action { color: #a33; border-color: #e5caca; }
+.management-message { padding: 12px 14px; margin: 0 0 16px; font-size: 13px; }
+.success-message { background: #edf6ed; color: #285b2d; }
+.error-message { background: #fff0f0; color: #943737; }
 footer {
   padding: 24px clamp(24px, 9vw, 135px);
   display: flex;
@@ -634,4 +674,7 @@ html {
   .confirmation h1 {
     font-size: 28px;
   }
+  .editor-grid { grid-template-columns: 1fr; }
+  .wide-field { grid-column: auto; }
+  .product-editor { padding: 16px; }
 }

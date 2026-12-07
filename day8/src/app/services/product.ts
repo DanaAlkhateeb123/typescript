@@ -28,6 +28,14 @@ export class ProductService {
     return this.http.get<Product>(`${this.productsUrl}/${id}`);
   }
 
+  updateProduct(id: number, product: Partial<Product>) {
+    return this.http.put<Product>(`${this.productsUrl}/${id}`, product);
+  }
+
+  deleteProduct(id: number) {
+    return this.http.delete<Product>(`${this.productsUrl}/${id}`);
+  }
+
   getCategories() {
     return this.http.get<string[]>(`${this.productsUrl}/category-list`);
   }

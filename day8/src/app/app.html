@@ -3,6 +3,8 @@
 <main id="top">
   @if (order) {
     <app-order-confirmation [order]="order" (continueShopping)="startShopping()" />
+  } @else if (managementMode) {
+    <app-product-management [initialProducts]="products" />
   } @else {
     <section class="hero">
       <div class="hero-copy">
